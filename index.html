@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Sinh Nhật</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', sans-serif; }
+    .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    iframe { border:0; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 p-4 md:p-8">
+  <div class="max-w-3xl mx-auto">
+    <div id="card" class="glass bg-white/70 rounded-2xl shadow-2xl p-6 md:p-10 text-center">
+      <h1 class="text-3xl md:text-5xl font-extrabold">Happy Birthday <span class="text-rose-600">Phan Huệ</span> 🎉</h1>
+      <p class="text-sm md:text-base opacity-70 mt-2">17h30 ngày 09/08/2025 • Hải sản Thắng Mập 2</p>
+      <div id="countdownWrap" class="mt-6">
+        <div class="grid grid-cols-4 gap-3 text-center">
+          <div class="rounded-xl bg-black/5 p-3"><div id="dd" class="text-2xl md:text-3xl font-extrabold">0</div><div class="text-xs opacity-70">Ngày</div></div>
+          <div class="rounded-xl bg-black/5 p-3"><div id="hh" class="text-2xl md:text-3xl font-extrabold">0</div><div class="text-xs opacity-70">Giờ</div></div>
+          <div class="rounded-xl bg-black/5 p-3"><div id="mm" class="text-2xl md:text-3xl font-extrabold">0</div><div class="text-xs opacity-70">Phút</div></div>
+          <div class="rounded-xl bg-black/5 p-3"><div id="ss" class="text-2xl md:text-3xl font-extrabold">0</div><div class="text-xs opacity-70">Giây</div></div>
+        </div>
+      </div>
+      <p class="mt-6 text-base md:text-lg leading-relaxed">🎂Hãy Cùng Chung Vui✨</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button id="btnCelebrate" class="rounded-xl bg-black text-white px-4 py-2">Ăn mừng 🎈</button>
+        <a id="btnMap" href="https://www.google.com/maps/place/Qu%C3%A1n+H%E1%BA%A3i+s%E1%BA%A3n+th%E1%BA%B1ng+m%E1%BA%ADp+2/@10.9315194,106.7775875,18z/data=!4m15!1m8!3m7!1s0x3174d90ea2398cd7:0xb365de984c611e30!2zMTk3IMSQxrDhu51uZyBIdeG7s25oIFRo4buLIFTGsMahaSwgVMOibiBCw6xuaCwgRMSpIEFuLCBCw6xuaCBExrDGoW5n!3b1!8m2!3d10.9315747!4d106.7778986!16s%2Fg%2F11h89tq061!3m5!1s0x3174d9acc65fb671:0x54f642045329d587!8m2!3d10.9312591!4d106.7776004!16s%2Fg%2F11sjfnvslw?entry=ttu&g_ep=EgoyMDI1MDgwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="rounded-xl bg-black/5 px-4 py-2">Chỉ đường</a>
+        <a id="btnCalendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sinh+nh%E1%BA%ADt+Phan+Th%E1%BB%8B+Hu%E1%BB%87&details=Sinh+nh%E1%BA%ADt+t%E1%BA%A1i+H%E1%BA%A3i+s%E1%BA%A3n+Th%E1%BA%AFng+M%E1%BA%ADp+2&location=197+Hu%E1%BB%B3nh+Th%E1%BB%8B+T%C6%B0%E1%BB%9Di,+T%C3%A2n+B%C3%ACnh,+D%E1%BB%8B+An,+B%C3%ACnh+D%C6%B0%C6%A1ng&dates=20250809T103000Z/20250809T133000Z" target="_blank" class="rounded-xl bg-black/5 px-4 py-2">Thêm vào Lịch</a>
+        <button id="btnShare" class="rounded-xl border px-4 py-2">Chia sẻ</button>
+      </div>
+      <div class="mt-6 rounded-2xl overflow-hidden shadow">
+        <iframe
+          title="Bản đồ địa điểm"
+          class="w-full h-80"
+          loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.635883513779!2d106.794387!3d10.934321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d9ad6f6f6f4f%3A0xabc123456789abcd!2zMTk3IEh1eeG7hW5oIFRo4buLIFThuqFpLCBUw6JuIELDrG5oLCDEkOG7iSBBbiwgQsOsbmggRMawxqFuZw!5e0!3m2!1svi!2s!4v1699999999999">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dd=document.getElementById('dd');
+    const hh=document.getElementById('hh');
+    const mm=document.getElementById('mm');
+    const ss=document.getElementById('ss');
+
+    function startCountdown(){
+      const target=new Date('2025-08-09T17:30:00');
+      function tick(){
+        const now=new Date();
+        let ms=target-now;
+        if(ms<=0){dd.textContent=hh.textContent=mm.textContent=ss.textContent='0';confetti({particleCount:200,spread:360,origin:{y:.6}});clearInterval(timer);return;}
+        const days=Math.floor(ms/86400000);ms-=days*86400000;
+        const hours=Math.floor(ms/3600000);ms-=hours*3600000;
+        const minutes=Math.floor(ms/60000);ms-=minutes*60000;
+        const seconds=Math.floor(ms/1000);
+        dd.textContent=days;hh.textContent=hours;mm.textContent=minutes;ss.textContent=seconds;
+      }
+      tick();
+      const timer=setInterval(tick,1000);
+    }
+
+    document.getElementById('btnCelebrate').addEventListener('click',()=>confetti({particleCount:150,spread:360,origin:{y:.6}}));
+    document.getElementById('btnShare').addEventListener('click',()=>{if(navigator.share){navigator.share({title:'Thiệp mời sinh nhật Phan Thị Huệ',url:location.href});}else{navigator.clipboard.writeText(location.href);alert('Đã sao chép link');}});
+
+    startCountdown();
+    setTimeout(()=>confetti({particleCount:100,spread:360,origin:{y:.6}}),600);
+  </script>
+</body>
+</html>
